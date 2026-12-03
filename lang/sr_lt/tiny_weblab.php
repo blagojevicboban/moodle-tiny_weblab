@@ -22,9 +22,25 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['autorunlabel'] = 'Automatski pokreni na početku';
 $string['buttontitle'] = 'Ubaci WebLab vežbu';
+$string['dialogtitle'] = 'WebLab vežba';
+$string['editorhelp'] = 'Ovde menjaš sve fajlove, i skrivene. Učenici dobijaju fajlove kako je podešeno iznad; pregled prikazuje stranicu.';
+$string['error_novisible'] = 'Bar jedan fajl mora biti vidljiv učenicima.';
+$string['error_toolarge'] = 'Vežba je prevelika (ograničenje je {$a} KB).';
+$string['filemodes'] = 'Fajlovi za učenike';
+$string['insert'] = 'Ubaci';
+$string['libslabel'] = 'Biblioteke';
 $string['menuitem'] = 'WebLab vežba';
+$string['mountfailed'] = 'WebLab editor ne može da se učita.';
 $string['placeholder'] = 'WebLab vežba (prikazuje se kada je filter WebLab uključen)';
 $string['pluginname'] = 'WebLab';
+$string['presetlabel'] = 'Počni od gotove vežbe';
+$string['presetnone'] = 'Zadrži trenutne fajlove';
 $string['privacy:metadata'] = 'TinyMCE dodatak WebLab ne čuva lične podatke.';
+$string['tab_editable'] = 'Može da se menja';
+$string['tab_hidden'] = 'Skriven';
+$string['tab_readonly'] = 'Samo za čitanje';
+$string['update'] = 'Sačuvaj izmene';
+$string['viewportlabel'] = 'Početna širina';
 $string['weblab:viewplugin'] = 'Korišćenje dugmeta WebLab u TinyMCE editoru';

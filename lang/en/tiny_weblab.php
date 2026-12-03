@@ -22,9 +22,25 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['autorunlabel'] = 'Auto-run at the start';
 $string['buttontitle'] = 'Insert a WebLab exercise';
+$string['dialogtitle'] = 'WebLab exercise';
+$string['editorhelp'] = 'Edit every file here, hidden ones too. Students get the files as set above; the preview shows the page.';
+$string['error_novisible'] = 'At least one file must be visible to students.';
+$string['error_toolarge'] = 'The exercise is too large (the limit is {$a} KB).';
+$string['filemodes'] = 'Files for students';
+$string['insert'] = 'Insert';
+$string['libslabel'] = 'Libraries';
 $string['menuitem'] = 'WebLab exercise';
+$string['mountfailed'] = 'The WebLab editor could not be loaded.';
 $string['placeholder'] = 'WebLab exercise (shown when the WebLab filter is on)';
 $string['pluginname'] = 'WebLab';
+$string['presetlabel'] = 'Start from a built-in exercise';
+$string['presetnone'] = 'Keep the current files';
 $string['privacy:metadata'] = 'The WebLab TinyMCE plugin does not store any personal data.';
+$string['tab_editable'] = 'Editable';
+$string['tab_hidden'] = 'Hidden';
+$string['tab_readonly'] = 'Read-only';
+$string['update'] = 'Update';
+$string['viewportlabel'] = 'Starting width';
 $string['weblab:viewplugin'] = 'Use the WebLab button in the TinyMCE editor';

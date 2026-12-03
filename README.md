@@ -3,12 +3,23 @@
 A TinyMCE button that inserts a WebLab exercise (HTML, CSS and JavaScript with a live preview) into any Moodle text.
 The exercise is shown by the WebLab filter (`filter_weblab`), which this plugin requires.
 
-**Status: 0.1.0 alpha (phase 0).** The button inserts a starter exercise; the dialog for the starting files, locked and
-hidden tabs, presets and libraries comes in phase 2.
+**Status: 0.2.0 alpha (phase 2).**
+
+## The dialog
+
+The WebLab button opens a dialog (it edits the exercise when the cursor is in one; a double click on an exercise does
+the same):
+
+- **Start from a built-in exercise**: 15 presets in four groups (HTML, CSS, JavaScript, libraries).
+- **Files for students**: each of index.html, style.css and script.js is editable, read-only or hidden. At least one
+  must be visible.
+- **Starting width** (Desktop, Tablet, Mobile), **Auto-run at the start** and the **libraries** (jQuery, Bootstrap)
+  that the administrator allows in the WebLab filter settings.
+- The teacher edits every file, hidden ones too, in the WebLab editor with its live preview.
 
 ## Requirements
 
-Moodle 4.5 to 5.3, PHP 8.2 or later, `filter_weblab` 0.1.0 or later.
+Moodle 4.5 to 5.3, PHP 8.2 or later, `filter_weblab` 0.2.0 or later.
 
 ## License
 

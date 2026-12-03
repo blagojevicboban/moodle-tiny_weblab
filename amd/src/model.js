@@ -1,0 +1,123 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * State of the WebLab dialog without the DOM: template context, preset loading and the resulting configuration.
+ *
+ * @module     tiny_weblab/model
+ * @copyright  2026 Boban Blagojević
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+import {FILES, FILE_NAMES, TAB_MODES, VIEWPORTS, normalise} from 'filter_weblab/config';
+import {PRESETS, CATEGORIES, getPreset} from 'filter_weblab/presets';
+import {PACKS} from 'filter_weblab/packs';
+
+/**
+ * Template context of the dialog.
+ *
+ * @param {Object} cfg normalised configuration
+ * @param {Object} strings filter_weblab strings (preset_*, presetcat_*, viewport_*) and tiny strings (tab_*)
+ * @param {string[]} allowedLibs pack ids the site allows
+ * @returns {Object}
+ */
+export const dialogContext = (cfg, strings, allowedLibs) => {
+    const libs = Object.keys(PACKS).filter((id) => allowedLibs.includes(id)).map((id) => ({
+        id,
+        label: `${PACKS[id].name} ${PACKS[id].version}`,
+        checked: cfg.libs.includes(id),
+    }));
+    return {
+        groups: CATEGORIES.map((category) => ({
+            label: strings[`presetcat_${category}`],
+            presets: PRESETS.filter((p) => p.category === category).map((p) => ({
+                id: p.id,
+                name: strings[`preset_${p.id}`],
+                description: strings[`preset_${p.id}_desc`],
+            })),
+        })),
+        files: FILES.map((name) => ({
+            name,
+            filename: FILE_NAMES[name],
+            modes: TAB_MODES.map((value) => ({value, label: strings[`tab_${value}`], selected: cfg.tabs[name] === value})),
+        })),
+        viewports: VIEWPORTS.map((name) => ({name, label: strings[`viewport_${name}`], selected: cfg.viewport === name})),
+        autorun: cfg.autorun,
+        libs,
+        haslibs: libs.length > 0,
+    };
+};
+
+/**
+ * Keys of the strings dialogContext() needs from filter_weblab.
+ *
+ * @returns {string[]}
+ */
+export const filterStringKeys = () => [
+    ...CATEGORIES.map((c) => `presetcat_${c}`),
+    ...PRESETS.flatMap((p) => [`preset_${p.id}`, `preset_${p.id}_desc`]),
+    ...VIEWPORTS.map((v) => `viewport_${v}`),
+];
+
+/**
+ * The configuration of a preset, keeping the hidden checks of the current one.
+ *
+ * @param {string} id preset id
+ * @param {Object} current normalised configuration
+ * @returns {Object|null} normalised configuration, or null for an unknown preset
+ */
+export const fromPreset = (id, current) => {
+    if (!getPreset(id)) {
+        return null;
+    }
+    return normalise({preset: id, assertions: current.assertions});
+};
+
+/**
+ * The configuration to save.
+ *
+ * @param {Object} current normalised configuration (assertions and libs the dialog does not show are kept)
+ * @param {Object} values {files, tabs, viewport, autorun, libs: {id: checked}} read from the dialog
+ * @returns {{ok: true, config: Object}|{ok: false, error: string}}
+ */
+export const buildConfig = (current, values) => {
+    const tabs = {};
+    FILES.forEach((name) => {
+        tabs[name] = TAB_MODES.includes(values.tabs[name]) ? values.tabs[name] : 'editable';
+    });
+    if (FILES.every((name) => tabs[name] === 'hidden')) {
+        return {ok: false, error: 'novisible'};
+    }
+    const libs = current.libs.filter((id) => !(id in values.libs));
+    Object.keys(PACKS).forEach((id) => {
+        if (values.libs[id]) {
+            libs.push(id);
+        }
+    });
+    const files = {};
+    FILES.forEach((name) => {
+        files[name] = typeof values.files[name] === 'string' ? values.files[name] : '';
+    });
+    const config = normalise({
+        schema: 'weblab-v1',
+        files,
+        tabs,
+        viewport: values.viewport,
+        libs: Object.keys(PACKS).filter((id) => libs.includes(id)).concat(libs.filter((id) => !PACKS[id])),
+        autorun: values.autorun,
+        assertions: current.assertions,
+    });
+    return {ok: true, config};
+};

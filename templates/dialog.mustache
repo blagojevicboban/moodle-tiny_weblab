@@ -1,0 +1,114 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tiny_weblab/dialog
+
+    Body of the WebLab dialog in TinyMCE: preset, file modes, starting width, auto-run, libraries and the editor.
+
+    @copyright  2026 Boban Blagojević
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * groups - preset groups: label and presets (id, name, description)
+    * files - name (html, css, js), filename and modes (value, label, selected)
+    * viewports - name, label, selected
+    * autorun - auto-run is on at the start
+    * libs - library packs the site allows: id, label, checked
+    * haslibs - at least one library pack is allowed
+
+    Example context (json):
+    {
+        "groups": [
+            {"label": "CSS layout and responsive design", "presets": [
+                {"id": "css_grid_cards", "name": "CSS Grid cards", "description": "Six cards in three equal columns with a gap."}
+            ]}
+        ],
+        "files": [
+            {"name": "html", "filename": "index.html", "modes": [
+                {"value": "editable", "label": "Editable", "selected": true},
+                {"value": "readonly", "label": "Read-only", "selected": false},
+                {"value": "hidden", "label": "Hidden", "selected": false}
+            ]}
+        ],
+        "viewports": [{"name": "desktop", "label": "Desktop", "selected": true}],
+        "autorun": true,
+        "libs": [{"id": "jquery", "label": "jQuery 3.8.0", "checked": false}],
+        "haslibs": true
+    }
+}}
+<div class="tiny-weblab-dialog">
+    <div class="alert alert-danger d-none" data-region="error" role="alert"></div>
+    <div class="tiny-weblab-settings">
+        <div class="tiny-weblab-field">
+            <label for="tiny-weblab-preset">{{#str}}presetlabel, tiny_weblab{{/str}}</label>
+            <select class="custom-select form-select" id="tiny-weblab-preset" data-action="preset">
+                <option value="">{{#str}}presetnone, tiny_weblab{{/str}}</option>
+                {{#groups}}
+                <optgroup label="{{label}}">
+                    {{#presets}}
+                    <option value="{{id}}" title="{{description}}">{{name}}</option>
+                    {{/presets}}
+                </optgroup>
+                {{/groups}}
+            </select>
+        </div>
+        <fieldset class="tiny-weblab-field">
+            <legend>{{#str}}filemodes, tiny_weblab{{/str}}</legend>
+            <div class="tiny-weblab-modes">
+                {{#files}}
+                <div>
+                    <label for="tiny-weblab-mode-{{name}}" class="tiny-weblab-filename">{{filename}}</label>
+                    <select class="custom-select form-select form-select-sm" id="tiny-weblab-mode-{{name}}" data-mode="{{name}}">
+                        {{#modes}}
+                        <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                        {{/modes}}
+                    </select>
+                </div>
+                {{/files}}
+            </div>
+        </fieldset>
+        <div class="tiny-weblab-field tiny-weblab-row">
+            <div>
+                <label for="tiny-weblab-viewport">{{#str}}viewportlabel, tiny_weblab{{/str}}</label>
+                <select class="custom-select form-select form-select-sm" id="tiny-weblab-viewport" data-setting="viewport">
+                    {{#viewports}}
+                    <option value="{{name}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                    {{/viewports}}
+                </select>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="tiny-weblab-autorun" data-setting="autorun"
+                    {{#autorun}}checked{{/autorun}}>
+                <label class="form-check-label" for="tiny-weblab-autorun">{{#str}}autorunlabel, tiny_weblab{{/str}}</label>
+            </div>
+            {{#haslibs}}
+            <fieldset>
+                <legend class="tiny-weblab-legend-inline">{{#str}}libslabel, tiny_weblab{{/str}}</legend>
+                {{#libs}}
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="tiny-weblab-lib-{{id}}" data-lib="{{id}}"
+                        {{#checked}}checked{{/checked}}>
+                    <label class="form-check-label" for="tiny-weblab-lib-{{id}}">{{label}}</label>
+                </div>
+                {{/libs}}
+            </fieldset>
+            {{/haslibs}}
+        </div>
+    </div>
+    <p class="text-muted small mb-1">{{#str}}editorhelp, tiny_weblab{{/str}}</p>
+    <div class="tiny-weblab-mount" data-region="mount"></div>
+</div>

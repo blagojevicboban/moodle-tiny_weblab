@@ -14,7 +14,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Commands of tiny_weblab: the toolbar button and menu item insert a starter exercise.
+ * Commands of tiny_weblab: the toolbar button and menu item open the WebLab dialog; a double click on an exercise
+ * edits it.
  *
  * @module     tiny_weblab/commands
  * @copyright  2026 Boban Blagojević
@@ -23,29 +24,44 @@
 
 import {getStrings} from 'core/str';
 import {component, buttonName, menuItemName, icon, iconSvg} from './common';
-import {STARTER, buildEmbedHtml} from './embed';
+import {open} from './ui';
 
 /**
- * Set up the icon, the toolbar button and the menu item.
+ * The WebLab exercise element that contains a node, if any.
+ *
+ * @param {Node|null} node
+ * @returns {Element|null}
+ */
+export const findEmbed = (node) => {
+    if (!node || node.nodeType !== 1) {
+        return null;
+    }
+    return node.closest('[data-weblab]');
+};
+
+/**
+ * Set up the icon, the toolbar button, the menu item and editing by double click.
  *
  * @returns {Promise<Function>}
  */
 export const getSetup = async() => {
-    const [buttonTitle, menuTitle, placeholder] = await getStrings([
+    const [buttonTitle, menuTitle] = await getStrings([
         {key: 'buttontitle', component},
         {key: 'menuitem', component},
-        {key: 'placeholder', component},
     ]);
 
     return (editor) => {
         editor.ui.registry.addIcon(icon, iconSvg);
-        const insert = () => {
-            const result = buildEmbedHtml(STARTER, placeholder);
-            if (result.ok) {
-                editor.insertContent(result.html);
+        // The button edits the selected exercise, or inserts a new one.
+        const action = () => open(editor, findEmbed(editor.selection.getNode()));
+        editor.ui.registry.addButton(buttonName, {icon, tooltip: buttonTitle, onAction: action});
+        editor.ui.registry.addMenuItem(menuItemName, {icon, text: menuTitle, onAction: action});
+        editor.on('dblclick', (e) => {
+            const embed = findEmbed(e.target);
+            if (embed) {
+                editor.selection.select(embed);
+                open(editor, embed);
             }
-        };
-        editor.ui.registry.addButton(buttonName, {icon, tooltip: buttonTitle, onAction: insert});
-        editor.ui.registry.addMenuItem(menuItemName, {icon, text: menuTitle, onAction: insert});
+        });
     };
 };

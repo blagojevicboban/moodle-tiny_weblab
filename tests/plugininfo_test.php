@@ -56,4 +56,16 @@ final class plugininfo_test extends advanced_testcase {
         $this->setUser($student);
         $this->assertFalse(plugininfo::is_enabled($context, [], []));
     }
+
+    /**
+     * The editor gets the library packs the WebLab filter allows.
+     */
+    public function test_configuration_has_allowed_libs(): void {
+        $this->resetAfterTest();
+        $context = \context_system::instance();
+        $config = plugininfo::get_plugin_configuration_for_context($context, [], []);
+        $this->assertSame(['allowedlibs' => ['jquery', 'bootstrap']], $config);
+        set_config('allowedlibs', 'jquery', 'filter_weblab');
+        $this->assertSame(['allowedlibs' => ['jquery']], plugininfo::get_plugin_configuration_for_context($context, [], []));
+    }
 }

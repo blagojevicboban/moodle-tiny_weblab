@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (2026120301), 2026-12-03
+
+- Phase 2: the WebLab dialog. The button opens it (and edits the selected exercise); a double click on an exercise
+  edits it. The teacher starts from one of the 15 built-in exercises or keeps the current files, edits every file
+  (hidden ones too) in the WebLab editor with a live preview, and sets the mode of each file for students (editable,
+  read-only, hidden), the starting width, Auto-run and the library packs the site allows.
+- Hidden checks (assertions) of an edited exercise are kept. Requires filter_weblab 0.2.0.
+
 ## 0.1.0 (2026120300), 2026-12-03
 
 - Phase 0 scaffold of tiny_weblab: version, language strings (en, sr_lt, sr_cr), privacy provider and CI.

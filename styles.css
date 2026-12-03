@@ -1,0 +1,45 @@
+.tiny-weblab-modal.modal-dialog {
+    width: 96vw;
+    max-width: 1400px;
+}
+
+.tiny-weblab-settings {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.tiny-weblab-field legend {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.tiny-weblab-modes,
+.tiny-weblab-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+}
+
+.tiny-weblab-modes > div,
+.tiny-weblab-row > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tiny-weblab-filename {
+    font-family: var(--bs-font-monospace, monospace);
+    margin-bottom: 0;
+}
+
+.tiny-weblab-dialog .tiny-weblab-settings select {
+    width: auto;
+}
+
+.tiny-weblab-legend-inline {
+    float: left;
+    width: auto;
+    margin-right: 0.75rem;
+}

@@ -11,7 +11,7 @@ jobs:
         with:
           node-version: '22'
       - name: Run unit tests
-        run: node --test tests/*.test.mjs
+        run: node --import ./tests/register.mjs --test tests/*.test.mjs
 
   # Needs filter_weblab, which is private until the first release: set the repository variable
   # WEBLAB_MOODLE_CI to true when the filter repository is public.
