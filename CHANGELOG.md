@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 - 2026-12-05 (stable)
+- The embed in the editor is shown as a card with a header, as in CodeLab.
+
 ## 0.2.0 (2026120301), 2026-12-03
 
 - Phase 2: the WebLab dialog. The button opens it (and edits the selected exercise); a double click on an exercise
