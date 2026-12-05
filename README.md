@@ -10,7 +10,7 @@ The exercise is shown by the WebLab filter (`filter_weblab`), which this plugin 
 The WebLab button opens a dialog (it edits the exercise when the cursor is in one; a double click on an exercise does
 the same):
 
-- **Start from a built-in exercise**: 27 presets in four groups (HTML, CSS, JavaScript, libraries).
+- **Start from a built-in exercise**: 56 presets in six groups (HTML, CSS, JavaScript, libraries, Web design 2 and Web programming 3 of the curriculum 2024).
 - **Files for students**: each of index.html, style.css and script.js is editable, read-only or hidden. At least one
   must be visible.
 - **Starting width** (Desktop, Tablet, Mobile), **Auto-run at the start** and the **libraries** (jQuery, Bootstrap)

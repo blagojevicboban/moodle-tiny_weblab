@@ -37,8 +37,8 @@ const strings = new Proxy({}, {get: (t, key) => `[${String(key)}]`});
 test('dialog context: preset groups, file modes, viewports, allowed libraries only', {skip}, async() => {
     const m = await load();
     const ctx = m.dialogContext(m.normalise({tabs: {js: 'hidden'}, libs: ['bootstrap']}), strings, ['bootstrap']);
-    assert.equal(ctx.groups.length, 4);
-    assert.equal(ctx.groups.reduce((n, g) => n + g.presets.length, 0), 27);
+    assert.equal(ctx.groups.length, 6);
+    assert.equal(ctx.groups.reduce((n, g) => n + g.presets.length, 0), 56);
     assert.equal(ctx.groups[0].presets[0].name, '[preset_html_article]');
     const js = ctx.files.find((f) => f.name === 'js');
     assert.deepEqual(js.modes.map((x) => [x.value, x.selected]), [['editable', false], ['readonly', false], ['hidden', true]]);
