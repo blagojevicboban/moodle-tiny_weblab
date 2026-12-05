@@ -137,7 +137,7 @@ export const openDialog = async(editor, existingNode = null) => {
 
     root.addEventListener('change', (e) => {
         if (e.target.matches('[data-action="preset"]') && e.target.value) {
-            const cfg = fromPreset(e.target.value, current);
+            const cfg = fromPreset(e.target.value, current, strings);
             if (!cfg) {
                 return;
             }

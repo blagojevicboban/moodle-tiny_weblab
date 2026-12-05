@@ -69,6 +69,9 @@ test('a preset replaces files, tabs and libraries but keeps the checks', {skip},
     assert.deepEqual(cfg.tabs, {html: 'readonly', css: 'editable', js: 'hidden'});
     assert.deepEqual(cfg.assertions, current.assertions);
     assert.equal(m.fromPreset('nothing', current), null);
+    const translated = m.fromPreset('js_vat', current, {preset_js_vat_task: 'Zadatak: PDV.'});
+    assert.ok(translated.files.js.includes('// Zadatak: PDV.'));
+    assert.ok(m.filterStringKeys().includes('preset_css_position_badge_task2'));
 });
 
 test('the saved configuration: modes, libraries, width, auto-run; round trip through the embed', {skip}, async() => {
