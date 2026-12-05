@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026120502), 2026-12-05
+
+- The dialog offers the 56 built-in exercises of filter_weblab 0.5.0, including the groups of the curriculum 2024.
+- Requires filter_weblab 0.5.0.
+
 ## 0.2.2 - 2026-12-05 (stable)
 - The embed card styles are in editor_styles.css, the only stylesheet Moodle loads into the editor, so the card shows. The toolbar icon is drawn as an outline: Moodle CSS filled the shapes.
 
