@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026120500), 2026-12-05
+
+- The dialog offers the 56 built-in exercises of filter_weblab 0.5.0, including the groups of the curriculum 2024.
+- Requires filter_weblab 0.5.0.
+
 ## 0.2.0 (2026120301), 2026-12-03
 
 - Phase 2: the WebLab dialog. The button opens it (and edits the selected exercise); a double click on an exercise
