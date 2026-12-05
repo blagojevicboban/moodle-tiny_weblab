@@ -24,6 +24,8 @@
 
     Context variables required for this template:
     * groups - preset groups: label and presets (id, name, description)
+    * site - the exercise is a site of several files
+    * linkauto - a site adds style.css and script.js to every page
     * files - name (html, css, js), filename and modes (value, label, selected)
     * viewports - name, label, selected
     * autorun - auto-run is on at the start
@@ -37,6 +39,8 @@
                 {"id": "css_grid_cards", "name": "CSS Grid cards", "description": "Six cards in three equal columns with a gap."}
             ]}
         ],
+        "site": false,
+        "linkauto": true,
         "files": [
             {"name": "html", "filename": "index.html", "modes": [
                 {"value": "editable", "label": "Editable", "selected": true},
@@ -66,7 +70,7 @@
                 {{/groups}}
             </select>
         </div>
-        <fieldset class="tiny-weblab-field">
+        <fieldset class="tiny-weblab-field{{#site}} d-none{{/site}}" data-kind="classic">
             <legend>{{#str}}filemodes, tiny_weblab{{/str}}</legend>
             <div class="tiny-weblab-modes">
                 {{#files}}
@@ -79,8 +83,20 @@
                     </select>
                 </div>
                 {{/files}}
+                <div>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-action="makesite"
+                        >{{#str}}makesite, tiny_weblab{{/str}}</button>
+                </div>
             </div>
         </fieldset>
+        <div class="tiny-weblab-field{{^site}} d-none{{/site}}" data-kind="site">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="tiny-weblab-linkauto" data-setting="linkauto"
+                    aria-describedby="tiny-weblab-sitehelp" {{#linkauto}}checked{{/linkauto}}>
+                <label class="form-check-label" for="tiny-weblab-linkauto">{{#str}}linkautolabel, tiny_weblab{{/str}}</label>
+            </div>
+            <p class="text-muted small mb-0" id="tiny-weblab-sitehelp">{{#str}}sitehelp, tiny_weblab{{/str}}</p>
+        </div>
         <div class="tiny-weblab-field tiny-weblab-row">
             <div>
                 <label for="tiny-weblab-viewport">{{#str}}viewportlabel, tiny_weblab{{/str}}</label>

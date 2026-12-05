@@ -25,6 +25,7 @@ import {FILES, FILE_NAMES, TAB_MODES, VIEWPORTS, normalise} from 'filter_weblab/
 import {PRESETS, CATEGORIES, getPreset} from 'filter_weblab/presets';
 import {PACKS} from 'filter_weblab/packs';
 import {presetTasks, translateTasks} from 'filter_weblab/presettasks';
+import {isSite, siteFiles, fromClassic, HOME, AUTO_STYLE, AUTO_SCRIPT} from 'filter_weblab/engine/site';
 
 /**
  * Template context of the dialog.
@@ -40,7 +41,10 @@ export const dialogContext = (cfg, strings, allowedLibs) => {
         label: `${PACKS[id].name} ${PACKS[id].version}`,
         checked: cfg.libs.includes(id),
     }));
+    const site = isSite(cfg.files);
     return {
+        site,
+        linkauto: cfg.linkmode !== 'manual',
         groups: CATEGORIES.map((category) => ({
             label: strings[`presetcat_${category}`],
             presets: PRESETS.filter((p) => p.category === category).map((p) => ({
@@ -49,10 +53,12 @@ export const dialogContext = (cfg, strings, allowedLibs) => {
                 description: strings[`preset_${p.id}_desc`],
             })),
         })),
+        // The three files of an exercise; the modes of the files of a site are set in the editor.
         files: FILES.map((name) => ({
             name,
             filename: FILE_NAMES[name],
-            modes: TAB_MODES.map((value) => ({value, label: strings[`tab_${value}`], selected: cfg.tabs[name] === value})),
+            modes: TAB_MODES.map((value) => ({value, label: strings[`tab_${value}`],
+                selected: (site ? 'editable' : cfg.tabs[name]) === value})),
         })),
         viewports: VIEWPORTS.map((name) => ({name, label: strings[`viewport_${name}`], selected: cfg.viewport === name})),
         autorun: cfg.autorun,
@@ -91,18 +97,34 @@ export const fromPreset = (id, current, strings = {}) => {
 };
 
 /**
+ * An exercise of three files as a site of several files: index.html, style.css and script.js keep their modes.
+ *
+ * @param {Object} current normalised configuration of three files
+ * @returns {Object} normalised configuration of a site
+ */
+export const makeSite = (current) => normalise(Object.assign({}, current, {
+    files: fromClassic(current.files),
+    tabs: {[HOME]: current.tabs.html, [AUTO_STYLE]: current.tabs.css, [AUTO_SCRIPT]: current.tabs.js},
+    linkmode: 'auto',
+}));
+
+/**
  * The configuration to save.
  *
  * @param {Object} current normalised configuration (assertions and libs the dialog does not show are kept)
- * @param {Object} values {files, tabs, viewport, autorun, libs: {id: checked}} read from the dialog
+ * @param {Object} values {files, tabs, viewport, autorun, libs: {id: checked}} read from the dialog; a site also
+ *     has linkmode, and its files and tabs are keyed by path
  * @returns {{ok: true, config: Object}|{ok: false, error: string}}
  */
 export const buildConfig = (current, values) => {
+    const site = isSite(current.files);
+    const given = site ? siteFiles(values.files) : values.files;
+    const names = site ? Object.keys(given) : FILES;
     const tabs = {};
-    FILES.forEach((name) => {
+    names.forEach((name) => {
         tabs[name] = TAB_MODES.includes(values.tabs[name]) ? values.tabs[name] : 'editable';
     });
-    if (FILES.every((name) => tabs[name] === 'hidden')) {
+    if (names.every((name) => tabs[name] === 'hidden')) {
         return {ok: false, error: 'novisible'};
     }
     const libs = current.libs.filter((id) => !(id in values.libs));
@@ -112,8 +134,8 @@ export const buildConfig = (current, values) => {
         }
     });
     const files = {};
-    FILES.forEach((name) => {
-        files[name] = typeof values.files[name] === 'string' ? values.files[name] : '';
+    names.forEach((name) => {
+        files[name] = typeof given[name] === 'string' ? given[name] : '';
     });
     const config = normalise({
         schema: 'weblab-v1',
@@ -123,6 +145,7 @@ export const buildConfig = (current, values) => {
         libs: Object.keys(PACKS).filter((id) => libs.includes(id)).concat(libs.filter((id) => !PACKS[id])),
         autorun: values.autorun,
         assertions: current.assertions,
+        linkmode: values.linkmode,
     });
     return {ok: true, config};
 };

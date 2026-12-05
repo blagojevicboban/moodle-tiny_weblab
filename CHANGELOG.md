@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The dialog makes and edits sites of several files. Needs the filter_weblab version with sites.
+
 ## 0.3.1 (2026120503), 2026-12-05
 
 - Exercises picked in the dialog are inserted with their "Task:" comments in the language of the user.
