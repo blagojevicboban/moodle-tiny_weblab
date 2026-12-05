@@ -3,7 +3,11 @@
 A TinyMCE button that inserts a WebLab exercise (HTML, CSS and JavaScript with a live preview) into any Moodle text.
 The exercise is shown by the WebLab filter (`filter_weblab`), which this plugin requires.
 
-**Status: 0.3.0 alpha.**
+**Status: 0.3.1 alpha.**
+
+## What's New in v0.3.1
+
+- Exercises are inserted with their **tasks** in the language of the user.
 
 ## What's New in v0.3.0
 
@@ -23,7 +27,7 @@ the same):
 
 ## Requirements
 
-Moodle 4.5 to 5.3, PHP 8.2 or later, `filter_weblab` 0.5.0 or later.
+Moodle 4.5 to 5.3, PHP 8.2 or later, `filter_weblab` 0.5.2 or later.
 
 ## License
 

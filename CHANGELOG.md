@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 (2026120503), 2026-12-05
+
+- Exercises picked in the dialog are inserted with their "Task:" comments in the language of the user.
+- Requires filter_weblab 0.5.2.
+
 ## 0.3.0 (2026120502), 2026-12-05
 
 - The dialog offers the 56 built-in exercises of filter_weblab 0.5.0, including the groups of the curriculum 2024.
