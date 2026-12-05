@@ -24,6 +24,7 @@
 import {FILES, FILE_NAMES, TAB_MODES, VIEWPORTS, normalise} from 'filter_weblab/config';
 import {PRESETS, CATEGORIES, getPreset} from 'filter_weblab/presets';
 import {PACKS} from 'filter_weblab/packs';
+import {presetTasks, translateTasks} from 'filter_weblab/presettasks';
 
 /**
  * Template context of the dialog.
@@ -68,6 +69,7 @@ export const dialogContext = (cfg, strings, allowedLibs) => {
 export const filterStringKeys = () => [
     ...CATEGORIES.map((c) => `presetcat_${c}`),
     ...PRESETS.flatMap((p) => [`preset_${p.id}`, `preset_${p.id}_desc`]),
+    ...PRESETS.flatMap((p) => presetTasks(p.id).map((task) => task.key)),
     ...VIEWPORTS.map((v) => `viewport_${v}`),
 ];
 
@@ -76,13 +78,16 @@ export const filterStringKeys = () => [
  *
  * @param {string} id preset id
  * @param {Object} current normalised configuration
+ * @param {Object} [strings] filter_weblab strings by key; they translate the task comments
  * @returns {Object|null} normalised configuration, or null for an unknown preset
  */
-export const fromPreset = (id, current) => {
+export const fromPreset = (id, current, strings = {}) => {
     if (!getPreset(id)) {
         return null;
     }
-    return normalise({preset: id, assertions: current.assertions});
+    const cfg = normalise({preset: id, assertions: current.assertions});
+    cfg.files = translateTasks(cfg.files, presetTasks(id).map((task) => strings[task.key]));
+    return cfg;
 };
 
 /**
