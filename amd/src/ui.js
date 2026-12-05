@@ -31,9 +31,10 @@ import Notification from 'core/notification';
 import {getStrings} from 'core/str';
 import {mount} from 'filter_weblab/viewer';
 import {normalise, FILES} from 'filter_weblab/config';
+import {isSite} from 'filter_weblab/engine/site';
 import {component} from './common';
 import {STARTER, MAX_CONFIG_BYTES, buildEmbedHtml, parseEmbedConfig} from './embed';
-import {dialogContext, filterStringKeys, fromPreset, buildConfig} from './model';
+import {dialogContext, filterStringKeys, fromPreset, makeSite, buildConfig} from './model';
 import {getAllowedLibs} from './options';
 
 const TINY_KEYS = ['dialogtitle', 'insert', 'update', 'placeholder', 'tab_editable', 'tab_readonly', 'tab_hidden',
@@ -81,16 +82,28 @@ export const openDialog = async(editor, existingNode = null) => {
 
     let widget = null;
     let generation = 0;
+    /** Show the settings that fit the exercise: three files, or a site of several files. */
+    const showKind = () => {
+        const site = isSite(current.files);
+        root.querySelectorAll('[data-kind]').forEach((el) => {
+            el.classList.toggle('d-none', (el.dataset.kind === 'site') !== site);
+        });
+    };
     /**
      * Read the settings of the dialog.
      *
      * @returns {Object}
      */
     const readValues = () => {
-        const tabs = {};
-        root.querySelectorAll('[data-mode]').forEach((select) => {
-            tabs[select.dataset.mode] = select.value;
-        });
+        const site = isSite(current.files);
+        let tabs = {};
+        if (site) {
+            tabs = widget ? widget.getTabs() : current.tabs;
+        } else {
+            root.querySelectorAll('[data-mode]').forEach((select) => {
+                tabs[select.dataset.mode] = select.value;
+            });
+        }
         const libs = {};
         root.querySelectorAll('[data-lib]').forEach((box) => {
             libs[box.dataset.lib] = box.checked;
@@ -98,6 +111,7 @@ export const openDialog = async(editor, existingNode = null) => {
         return {
             files: widget ? widget.getFiles() : current.files,
             tabs,
+            linkmode: root.querySelector('[data-setting="linkauto"]').checked ? 'auto' : 'manual',
             viewport: root.querySelector('[data-setting="viewport"]').value,
             autorun: root.querySelector('[data-setting="autorun"]').checked,
             libs,
@@ -114,12 +128,11 @@ export const openDialog = async(editor, existingNode = null) => {
             widget.destroy();
             widget = null;
         }
-        const editable = {};
-        FILES.forEach((name) => {
-            editable[name] = 'editable';
-        });
+        // The editor of a site sets the modes of its files itself; every file stays editable for the teacher.
+        const site = isSite(cfg.files);
+        const tabs = site ? cfg.tabs : Object.fromEntries(FILES.map((name) => [name, 'editable']));
         const host = root.querySelector('[data-region="mount"]');
-        const created = await mount(host, Object.assign({}, cfg, {tabs: editable, autorun: true}), {allowedLibs});
+        const created = await mount(host, Object.assign({}, cfg, {tabs, autorun: true}), {allowedLibs, manageModes: site});
         if (id !== generation) {
             created.destroy();
             return;
@@ -128,9 +141,11 @@ export const openDialog = async(editor, existingNode = null) => {
     };
     const remount = () => {
         const values = readValues();
-        const result = buildConfig(current, Object.assign({}, values, {tabs: current.tabs}));
+        const site = isSite(current.files);
+        const result = buildConfig(current, Object.assign({}, values, {tabs: site ? {} : current.tabs}));
         if (result.ok) {
-            current = result.config;
+            // The modes of a site live in its editor: keep them over the new one.
+            current = site ? Object.assign(result.config, {tabs: values.tabs}) : result.config;
         }
         mountEditor(current).catch(() => showError(strings.mountfailed));
     };
@@ -142,6 +157,7 @@ export const openDialog = async(editor, existingNode = null) => {
                 return;
             }
             current = cfg;
+            showKind();
             root.querySelectorAll('[data-mode]').forEach((select) => {
                 select.value = cfg.tabs[select.dataset.mode];
             });
@@ -151,11 +167,29 @@ export const openDialog = async(editor, existingNode = null) => {
                 box.checked = cfg.libs.includes(box.dataset.lib);
             });
             mountEditor(cfg).catch(() => showError(strings.mountfailed));
-        } else if (e.target.matches('[data-lib]')) {
+        } else if (e.target.matches('[data-lib], [data-setting="linkauto"]')) {
             remount();
         } else if (e.target.matches('[data-mode]')) {
             error.classList.add('d-none');
         }
+    });
+
+    root.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-action="makesite"]')) {
+            return;
+        }
+        const result = buildConfig(current, readValues());
+        if (!result.ok) {
+            showError(strings[`error_${result.error}`]);
+            return;
+        }
+        error.classList.add('d-none');
+        current = makeSite(result.config);
+        showKind();
+        root.querySelector('[data-setting="linkauto"]').checked = true;
+        // The button is gone: the focus goes to the first setting of the site.
+        root.querySelector('[data-setting="linkauto"]').focus();
+        mountEditor(current).catch(() => showError(strings.mountfailed));
     });
 
     modal.getRoot().on(ModalEvents.shown, () => {

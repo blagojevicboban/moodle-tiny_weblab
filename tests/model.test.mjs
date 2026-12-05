@@ -101,3 +101,38 @@ test('all files hidden is refused', {skip}, async() => {
         viewport: 'desktop', autorun: true, libs: {}});
     assert.deepEqual(r, {ok: false, error: 'novisible'});
 });
+
+test('an exercise of three files becomes a site that keeps its modes', {skip}, async() => {
+    const m = await load();
+    const classic = m.normalise({files: {html: '<p>a</p>', css: 'p{}'}, tabs: {html: 'readonly', js: 'hidden'},
+        assertions: [{type: 'x'}]});
+    const site = m.makeSite(classic);
+    assert.deepEqual(Object.keys(site.files), ['index.html', 'script.js', 'style.css']);
+    assert.deepEqual(site.tabs, {'index.html': 'readonly', 'style.css': 'editable', 'script.js': 'hidden'});
+    assert.equal(site.linkmode, 'auto');
+    assert.deepEqual(site.assertions, classic.assertions);
+    assert.equal(m.dialogContext(site, strings, []).site, true);
+    assert.equal(m.dialogContext(classic, strings, []).site, false);
+});
+
+test('a site is saved with all its files, their modes and the link mode', {skip}, async() => {
+    const m = await load();
+    const current = m.makeSite(m.normalise({}));
+    const values = {
+        files: {'index.html': '<a href="html/a.html">a</a>', 'html/a.html': 'A'},
+        tabs: {'html/a.html': 'readonly'},
+        linkmode: 'manual',
+        viewport: 'desktop',
+        autorun: true,
+        libs: {},
+    };
+    const r = m.buildConfig(current, values);
+    assert.deepEqual(r.config.files, values.files);
+    assert.deepEqual(r.config.tabs, {'index.html': 'editable', 'html/a.html': 'readonly'});
+    assert.equal(r.config.linkmode, 'manual');
+    const hidden = m.buildConfig(current, Object.assign({}, values, {tabs: {'index.html': 'hidden', 'html/a.html': 'hidden'}}));
+    assert.deepEqual(hidden, {ok: false, error: 'novisible'});
+    // A preset is an exercise of three files again.
+    assert.ok(m.fromPreset('css_grid_cards', r.config).files.html);
+});
+

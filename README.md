@@ -21,6 +21,9 @@ the same):
 - **Start from a built-in exercise**: 56 presets in six groups (HTML, CSS, JavaScript, libraries, Web design 2 and Web programming 3 of the curriculum 2024).
 - **Files for students**: each of index.html, style.css and script.js is editable, read-only or hidden. At least one
   must be visible.
+- **Make a site of several files** turns the three files into a site: the files are created, renamed and deleted in
+  the editor, where each one is also set editable, read-only or hidden. *Add style.css and script.js to every page*
+  can be turned off, so a page gets only what it links.
 - **Starting width** (Desktop, Tablet, Mobile), **Auto-run at the start** and the **libraries** (jQuery, Bootstrap)
   that the administrator allows in the WebLab filter settings.
 - The teacher edits every file, hidden ones too, in the WebLab editor with its live preview.
