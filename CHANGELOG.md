@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026120600), 2026-12-06
 
-- The dialog makes and edits sites of several files. Needs the filter_weblab version with sites.
+- The dialog makes and edits sites of several files.
+- Requires filter_weblab 0.6.0.
 
 ## 0.3.1 (2026120503), 2026-12-05
 
