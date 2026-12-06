@@ -64,7 +64,7 @@ final class plugininfo_test extends advanced_testcase {
         $this->resetAfterTest();
         $context = \context_system::instance();
         $config = plugininfo::get_plugin_configuration_for_context($context, [], []);
-        $this->assertSame(['allowedlibs' => ['jquery', 'bootstrap']], $config);
+        $this->assertSame(['allowedlibs' => ['jquery', 'bootstrap', 'tailwind', 'react']], $config);
         set_config('allowedlibs', 'jquery', 'filter_weblab');
         $this->assertSame(['allowedlibs' => ['jquery']], plugininfo::get_plugin_configuration_for_context($context, [], []));
     }
