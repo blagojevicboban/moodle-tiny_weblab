@@ -15,14 +15,14 @@ The exercise is shown by the WebLab filter (`filter_weblab`), which this plugin 
 
 ## What's New in v0.3.0
 
-- The dialog offers the 64 built-in exercises of `filter_weblab` 0.10.1, including the groups of the curriculum 2024.
+- The dialog offers the 67 built-in exercises of `filter_weblab` 0.12.0, including the groups of the curriculum 2024.
 
 ## The dialog
 
 The WebLab button opens a dialog (it edits the exercise when the cursor is in one; a double click on an exercise does
 the same):
 
-- **Start from a built-in exercise**: 64 presets in six groups (HTML, CSS, JavaScript, libraries, Web design 2 and Web programming 3 of the curriculum 2024).
+- **Start from a built-in exercise**: 67 presets in six groups (HTML, CSS, JavaScript, libraries, Web design 2 and Web programming 3 of the curriculum 2024).
 - **Files for students**: each of index.html, style.css and script.js is editable, read-only or hidden. At least one
   must be visible.
 - **Make a site of several files** turns the three files into a site: the files are created, renamed and deleted in

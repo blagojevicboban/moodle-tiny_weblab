@@ -147,6 +147,7 @@ export const buildConfig = (current, values) => {
         assertions: current.assertions,
         linkmode: values.linkmode,
         media: values.media,
+        api: values.api,
     });
     return {ok: true, config};
 };

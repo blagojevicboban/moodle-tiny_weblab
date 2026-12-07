@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 (2026120706), 2026-12-07
+
+- The dialog has a field with the fake REST API of the exercise as JSON (resources, delay, users and rules); a wrong
+  JSON is refused with a message. The API is kept in the exercise (key api) and used by the preview.
+- Requires filter_weblab 0.12.0.
+
 ## 0.5.0 (2026120705), 2026-12-07
 
 - The dialog has a section Media files: add images, audio and video, write the source of each, remove them. The files

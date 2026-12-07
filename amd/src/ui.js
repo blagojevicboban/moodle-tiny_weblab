@@ -117,6 +117,7 @@ export const openDialog = async(editor, existingNode = null) => {
             autorun: root.querySelector('[data-setting="autorun"]').checked,
             libs,
             media: widget ? widget.getMedia() : current.media,
+            api: widget ? widget.getApi() : current.api,
         };
     };
     /**
@@ -135,7 +136,7 @@ export const openDialog = async(editor, existingNode = null) => {
         const tabs = site ? cfg.tabs : Object.fromEntries(FILES.map((name) => [name, 'editable']));
         const host = root.querySelector('[data-region="mount"]');
         const created = await mount(host, Object.assign({}, cfg, {tabs, autorun: true}), {
-            allowedLibs, allowedHosts, manageModes: site, manageMedia: true,
+            allowedLibs, allowedHosts, manageModes: site, manageMedia: true, manageApi: true,
         });
         if (id !== generation) {
             created.destroy();
