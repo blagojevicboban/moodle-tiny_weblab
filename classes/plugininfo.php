@@ -85,6 +85,9 @@ class plugininfo extends plugin implements plugin_with_buttons, plugin_with_conf
         array $fpoptions,
         ?editor $editor = null
     ): array {
-        return ['allowedlibs' => \filter_weblab\text_filter::allowed_libs()];
+        return [
+            'allowedlibs' => \filter_weblab\text_filter::allowed_libs(),
+            'allowedhosts' => \filter_weblab\text_filter::allowed_hosts(),
+        ];
     }
 }

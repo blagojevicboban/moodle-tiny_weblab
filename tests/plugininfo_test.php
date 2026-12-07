@@ -58,14 +58,19 @@ final class plugininfo_test extends advanced_testcase {
     }
 
     /**
-     * The editor gets the library packs the WebLab filter allows.
+     * The editor gets the library packs and hosts the WebLab filter allows.
      */
-    public function test_configuration_has_allowed_libs(): void {
+    public function test_configuration_has_allowed_libs_and_hosts(): void {
         $this->resetAfterTest();
         $context = \context_system::instance();
         $config = plugininfo::get_plugin_configuration_for_context($context, [], []);
-        $this->assertSame(['allowedlibs' => ['jquery', 'bootstrap', 'tailwind', 'react']], $config);
+        $this->assertSame(['jquery', 'bootstrap', 'tailwind', 'react'], $config['allowedlibs']);
+        $this->assertSame([], $config['allowedhosts']);
         set_config('allowedlibs', 'jquery', 'filter_weblab');
-        $this->assertSame(['allowedlibs' => ['jquery']], plugininfo::get_plugin_configuration_for_context($context, [], []));
+        set_config('allowedhosts', "upload.wikimedia.org
+bad host;x", 'filter_weblab');
+        $config = plugininfo::get_plugin_configuration_for_context($context, [], []);
+        $this->assertSame(['jquery'], $config['allowedlibs']);
+        $this->assertSame(['upload.wikimedia.org'], $config['allowedhosts']);
     }
 }

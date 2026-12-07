@@ -24,6 +24,7 @@ import {getPluginOptionName} from 'editor_tiny/options';
 import {pluginName} from './common';
 
 const allowedLibsName = getPluginOptionName(pluginName, 'allowedlibs');
+const allowedHostsName = getPluginOptionName(pluginName, 'allowedhosts');
 
 /**
  * Register the options of the plugin with the editor.
@@ -32,6 +33,7 @@ const allowedLibsName = getPluginOptionName(pluginName, 'allowedlibs');
  */
 export const register = (editor) => {
     editor.options.register(allowedLibsName, {processor: 'array', 'default': []});
+    editor.options.register(allowedHostsName, {processor: 'array', 'default': []});
 };
 
 /**
@@ -41,3 +43,11 @@ export const register = (editor) => {
  * @returns {string[]}
  */
 export const getAllowedLibs = (editor) => editor.options.get(allowedLibsName);
+
+/**
+ * Hosts the preview may load images, media and frames from (filter_weblab setting Allowed hosts).
+ *
+ * @param {TinyMCE} editor
+ * @returns {string[]}
+ */
+export const getAllowedHosts = (editor) => editor.options.get(allowedHostsName);

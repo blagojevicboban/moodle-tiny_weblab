@@ -35,7 +35,7 @@ import {isSite} from 'filter_weblab/engine/site';
 import {component} from './common';
 import {STARTER, MAX_CONFIG_BYTES, buildEmbedHtml, parseEmbedConfig} from './embed';
 import {dialogContext, filterStringKeys, fromPreset, makeSite, buildConfig} from './model';
-import {getAllowedLibs} from './options';
+import {getAllowedLibs, getAllowedHosts} from './options';
 
 const TINY_KEYS = ['dialogtitle', 'insert', 'update', 'placeholder', 'tab_editable', 'tab_readonly', 'tab_hidden',
     'error_novisible', 'error_toolarge', 'mountfailed'];
@@ -68,6 +68,7 @@ export const openDialog = async(editor, existingNode = null) => {
     const existing = existingNode ? parseEmbedConfig(existingNode.getAttribute('data-config')) : null;
     let current = normalise(existing || STARTER);
     const allowedLibs = getAllowedLibs(editor);
+    const allowedHosts = getAllowedHosts(editor);
     const strings = await loadStrings();
     const body = await Templates.render('tiny_weblab/dialog', dialogContext(current, strings, allowedLibs));
     const modal = await ModalSaveCancel.create({title: strings.dialogtitle, body, large: true, removeOnClose: true});
@@ -115,6 +116,7 @@ export const openDialog = async(editor, existingNode = null) => {
             viewport: root.querySelector('[data-setting="viewport"]').value,
             autorun: root.querySelector('[data-setting="autorun"]').checked,
             libs,
+            media: widget ? widget.getMedia() : current.media,
         };
     };
     /**
@@ -132,7 +134,9 @@ export const openDialog = async(editor, existingNode = null) => {
         const site = isSite(cfg.files);
         const tabs = site ? cfg.tabs : Object.fromEntries(FILES.map((name) => [name, 'editable']));
         const host = root.querySelector('[data-region="mount"]');
-        const created = await mount(host, Object.assign({}, cfg, {tabs, autorun: true}), {allowedLibs, manageModes: site});
+        const created = await mount(host, Object.assign({}, cfg, {tabs, autorun: true}), {
+            allowedLibs, allowedHosts, manageModes: site, manageMedia: true,
+        });
         if (id !== generation) {
             created.destroy();
             return;

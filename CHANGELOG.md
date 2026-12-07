@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 (2026120705), 2026-12-07
+
+- The dialog has a section Media files: add images, audio and video, write the source of each, remove them. The files
+  are kept in the exercise (key media) and shown in the preview.
+- Allowed hosts of filter_weblab reach the preview of the dialog.
+- Requires filter_weblab 0.11.0.
+
 ## 0.4.0 (2026120600), 2026-12-06
 
 - The dialog makes and edits sites of several files.

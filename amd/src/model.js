@@ -146,6 +146,7 @@ export const buildConfig = (current, values) => {
         autorun: values.autorun,
         assertions: current.assertions,
         linkmode: values.linkmode,
+        media: values.media,
     });
     return {ok: true, config};
 };
