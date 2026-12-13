@@ -64,7 +64,7 @@ final class plugininfo_test extends advanced_testcase {
         $this->resetAfterTest();
         $context = \context_system::instance();
         $config = plugininfo::get_plugin_configuration_for_context($context, [], []);
-        $this->assertSame(['jquery', 'bootstrap', 'tailwind', 'react'], $config['allowedlibs']);
+        $this->assertSame(['jquery', 'bootstrap', 'tailwind', 'react', 'vue'], $config['allowedlibs']);
         $this->assertSame([], $config['allowedhosts']);
         set_config('allowedlibs', 'jquery', 'filter_weblab');
         set_config('allowedhosts', "upload.wikimedia.org
