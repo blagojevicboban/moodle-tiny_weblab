@@ -1,5 +1,7 @@
 # WebLab for TinyMCE (tiny_weblab)
 
+**Website:** [WebLab on CodeLab Edu](https://codelabedu.com/html-css-javascript-sandbox-moodle) · [playground](https://codelabedu.com/play-weblab) · [free question packs](https://codelabedu.com/packs)
+
 A TinyMCE button that inserts a WebLab exercise (HTML, CSS and JavaScript with a live preview) into any Moodle text.
 The exercise is shown by the WebLab filter (`filter_weblab`), which this plugin requires.
 
